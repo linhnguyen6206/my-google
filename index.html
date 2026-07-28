@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Google — a little search index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Home screen: search-only, shown before a query is entered -->
+  <main id="home" class="home">
+    <div class="wordmark">
+      <span class="name">My Google</span>
+      <span class="tagline">a little search index</span>
+    </div>
+
+    <div class="drawer">
+      <div class="label-plate">
+        <div class="search-row">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <input
+            id="q-home"
+            type="text"
+            autocomplete="off"
+            placeholder="Search the sample index…"
+            aria-label="Search"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="pulls">
+      <div class="pulls-label">Quick pulls</div>
+      <button class="chip" data-q="sourdough">sourdough</button>
+      <button class="chip" data-q="python">python</button>
+      <button class="chip" data-q="ancient rome">ancient rome</button>
+      <button class="chip" data-q="space telescopes">space telescopes</button>
+      <button class="chip" data-q="compound interest">compound interest</button>
+    </div>
+  </main>
+
+  <!-- Results screen: shown once a query is entered -->
+  <div id="results-screen" style="display: none;">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="wordmark">
+          <span class="name">My Google</span>
+          <span class="tagline">a little search index</span>
+        </div>
+        <div class="search-shell">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <input
+            id="q-results"
+            type="text"
+            autocomplete="off"
+            aria-label="Search"
+          />
+          <i id="clear-btn" class="ti ti-x ti-x-clear" aria-hidden="true" role="button" aria-label="Clear search"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="results-wrap">
+      <div class="results-meta">
+        <span id="results-stats" class="results-stats"></span>
+        <div class="sort-tabs" role="tablist" aria-label="Sort results">
+          <button id="sort-relevance" class="sort-tab active" role="tab" aria-selected="true">By relevance</button>
+          <button id="sort-date" class="sort-tab" role="tab" aria-selected="false">By date</button>
+        </div>
+      </div>
+
+      <div id="results-list"></div>
+    </div>
+
+    <footer class="page-footer">
+      Ranked with tf&#8211;idf over a 14-page sample index. No pages were crawled — this is a fixed demo corpus.
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
